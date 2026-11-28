@@ -1,11 +1,25 @@
-# 🌐 Kulus Mwakiyo — Web Developer
+# Kulus Mwakiyo | Web Developer Portfolio
 
-I build simple, professional websites that look amazing on **phones, tablets, and computers**. Fast delivery — ready in just 3 days.
+Portfolio of Kulus Mwakiyo, a web developer based in Zimbabwe, working with clients worldwide. I build clean, mobile-friendly websites and web apps for small businesses.
 
-✅ Mobile-friendly on every device
-✅ Clean, fast-loading design
-✅ Google-search friendly
-✅ Affordable for small businesses
+**Live site:** https://kulusmwakiyo.github.io
 
-📧 Get in touch: kulusmwakiyo@gmail.com
+## Projects
 
+All projects are working demos built for fictional businesses.
+
+| Project | What it shows | Live demo |
+|---|---|---|
+| Maison Lumière | Online store with filters, sorting, quick view, wishlist and shopping bag | https://kulusmwakiyo.github.io/product-display.html |
+| Pulse | Admin dashboard with charts, searchable table, status controls, CSV export and dark mode | https://kulusmwakiyo.github.io/admin-dashboard.html |
+| Brightwave | Company website with services, process and contact section | https://kulusmwakiyo.github.io/company-demo.html |
+| Mukombe Kitchen | Restaurant site with filterable menu, working cart and table reservation form | https://kulusmwakiyo.github.io/mukombe-kitchen.html |
+
+## Built with
+
+HTML, CSS and JavaScript. No frameworks — every page is fully responsive and works beautifully on phones, tablets and computers.
+
+## Contact
+
+📧 Email: kulusmwakiyo@gmail.com
+📍 Based in Zimbabwe — Available worldwide remotely
