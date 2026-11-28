@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Lumière | Curated Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF8;--card:#fff;--soft:#F3F0EA;--ink:#1f1d1a;--muted:#7a756c;--gold:#B39362;--line:#E8E3DA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.bar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:9px}
+header{background:rgba(251,250,248,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{font-family:'Cormorant Garamond';font-size:1.8rem;font-weight:700;letter-spacing:.04em}
+.logo span{color:var(--gold)}
+.search{flex:1;max-width:340px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-size:.9rem}
+.icons{display:flex;gap:10px}
+.ib{position:relative;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;cursor:pointer;background:#fff;font-size:1.1rem}
+.ib:hover{border-color:var(--gold)}
+.dot{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:.68rem;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.hero{background:linear-gradient(120deg,var(--soft),#fff);padding:70px 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:18px}
+.hero p{color:var(--muted);max-width:420px;margin-bottom:28px;font-weight:300;font-size:1.05rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;padding:14px 34px;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;cursor:pointer;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--gold)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hero img{width:100%;height:440px;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px rgba(60,50,30,.14);background:var(--soft)}
+.trust{border-bottom:1px solid var(--line);background:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;padding-bottom:22px;text-align:center;font-size:.85rem;color:var(--muted)}
+.trust b{display:block;color:var(--ink);font-weight:500}
+.shop{padding:70px 0}
+.shop h2{font-size:2.6rem;text-align:center}
+.shop .sub{text-align:center;color:var(--muted);font-weight:300;margin:8px 0 34px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cat{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:.88rem;background:#fff}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.p{background:var(--card);border-radius:6px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .25s,transform .25s;display:flex;flex-direction:column}
+.p:hover{box-shadow:0 18px 40px rgba(60,50,30,.12);transform:translateY(-4px)}
+.img{position:relative;aspect-ratio:4/5;background:var(--soft);overflow:hidden;display:grid;place-items:center;font-size:3.4rem}
+.img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+.p:hover .img img{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem}
+.heart.on{color:#c2455a}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);border:0;padding:10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;opacity:0;transform:translateY(8px);transition:.25s}
+.p:hover .quick,.quick:focus-visible{opacity:1;transform:none}
+.info{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info small{color:var(--muted);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.info h3{font-size:1.3rem}
+.stars{color:var(--gold);font-size:.85rem;letter-spacing:2px}
+.stars i{font-style:normal;color:var(--muted);letter-spacing:0;margin-left:6px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price b{font-size:1.1rem;font-weight:500}.price s{color:var(--muted);font-size:.9rem;margin-left:6px}
+.add{background:none;border:1px solid var(--ink);padding:7px 14px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.add:hover{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px}
+.news{background:var(--soft);padding:64px 0;text-align:center}
+.news h2{font-size:2.2rem;margin-bottom:8px}
+.news form{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.news input{padding:13px 20px;border:1px solid var(--line);width:300px;max-width:100%;background:#fff}
+.nmsg{margin-top:12px;color:var(--gold);font-weight:500}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:.85rem}
+/* overlay: modal + drawer */
+.ov{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;z-index:50}
+.ov.on{display:block}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;width:min(860px,92vw);max-height:90vh;overflow:auto;border-radius:8px;display:none;z-index:60;grid-template-columns:1fr 1fr}
+.modal.on{display:grid}
+.modal .img{aspect-ratio:auto;min-height:380px}
+.mb{padding:36px;display:flex;flex-direction:column;gap:10px}
+.mb h2{font-size:2.2rem}
+.mb p{color:var(--muted);font-weight:300}
+.mb ul{list-style:none;color:var(--muted);font-size:.92rem}
+.mb li::before{content:"— ";color:var(--gold)}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;z-index:2}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dh h2{font-size:1.7rem}
+.dl{flex:1;overflow:auto;padding:10px 22px}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img,.ci .th{width:64px;height:78px;object-fit:cover;border-radius:4px;background:var(--soft);display:grid;place-items:center}
+.ci div{flex:1;font-size:.9rem}
+.q button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer}
+.q span{display:inline-block;min-width:24px;text-align:center}
+.df{padding:22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;margin-bottom:14px}
+.df .btn{width:100%}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero .wrap,.modal.on{grid-template-columns:1fr}.trust .wrap{grid-template-columns:1fr 1fr}.search{display:none}.hero img{height:300px}}
+@media(max-width:520px){.grid{gap:14px}.info{padding:12px}.info h3{font-size:1.1rem}.add{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Complimentary delivery on orders over $150</div>
+<header><div class="wrap">
+  <a href="#" class="logo">Maison <span>Lumière</span></a>
+  <input class="search" id="q" type="search" placeholder="Search our collection..." aria-label="Search products">
+  <div class="icons">
+    <button class="ib" id="favBtn" aria-label="Wishlist">♡<span class="dot" id="favN">0</span></button>
+    <button class="ib" id="cartBtn" aria-label="Open cart">🛍<span class="dot" id="cartN">0</span></button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">New season collection</p>
+    <h1>Timeless pieces, thoughtfully chosen</h1>
+    <p>A small edit of everyday luxuries, designed to last and made to be loved.</p>
+    <a href="#shop" class="btn">Shop the collection</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000&q=80" alt="Elegant wristwatch on a soft background" onerror="this.removeAttribute('src')">
+</div></section>
+
+<div class="trust"><div class="wrap">
+  <div><b>Free delivery</b>On orders over $150</div>
+  <div><b>30-day returns</b>Easy and hassle free</div>
+  <div><b>Secure payment</b>Protected checkout</div>
+  <div><b>2-year warranty</b>On every item</div>
+</div></div>
+
+<section class="shop" id="shop"><div class="wrap">
+  <h2>The Collection</h2>
+  <p class="sub">Simple, elegant and made to be noticed</p>
+  <div class="tools">
+    <div class="cats" id="cats"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="news"><div class="wrap">
+  <h2>Join our circle</h2><p style="color:var(--muted)">Receive early access to new arrivals and 10% off your first order.</p>
+  <form id="nf" novalidate><input id="ne" type="email" placeholder="Your email address" aria-label="Email"><button class="btn" type="submit">Subscribe</button></form>
+  <p class="nmsg" id="nm" role="status"></p>
+</div></section>
+<footer>&copy; 2026 Maison Lumière. Fictional brand for a portfolio demo.</footer>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dh"><h2>Your bag</h2><button class="x" id="closeD" style="position:static" aria-label="Close cart">×</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><b id="sub">$0</b></div><button class="btn" id="co">Checkout</button><p class="nmsg" id="com" role="status" style="text-align:center"></p></div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>"$"+n.toLocaleString("en-US");
+const U=id=>`https://images.unsplash.com/${id}?w=800&q=80`;
+// ===== PRODUCTS: edit or add your own =====
+const P=[
+ {id:1,n:"Chronos Classic Watch",c:"Accessories",p:289,o:349,r:4.8,rv:124,t:"Sale",e:"⌚",i:U("photo-1523275335684-37898b6baf30"),d:"A refined stainless steel watch with a sapphire-effect glass and a soft leather strap.",f:["Water resistant to 50m","Japanese quartz movement","Genuine leather strap"]},
+ {id:2,n:"Aura Wireless Headphones",c:"Tech",p:199,r:4.7,rv:98,t:"New",e:"🎧",i:U("photo-1505740420928-5e560c06d30e"),d:"Rich, balanced sound with active noise cancelling and a cushioned, all-day fit.",f:["30-hour battery life","Active noise cancelling","Bluetooth 5.3"]},
+ {id:3,n:"Solene Sunglasses",c:"Accessories",p:129,r:4.6,rv:76,e:"🕶️",i:U("photo-1572635196237-14b3f281503f"),d:"Lightweight frames with UV400 lenses, designed for bright days and a timeless look.",f:["UV400 protection","Lightweight acetate frame","Protective case included"]},
+ {id:4,n:"Ambre Eau de Parfum",c:"Fragrance",p:98,r:4.9,rv:210,t:"Best seller",e:"🧴",i:U("photo-1541643600914-78b084683601"),d:"A warm, elegant scent with notes of amber, vanilla and soft woods.",f:["50ml glass bottle","Long-lasting wear","Cruelty free"]},
+ {id:5,n:"Verona Leather Handbag",c:"Bags",p:340,o:420,r:4.8,rv:63,t:"Sale",e:"👜",i:U("photo-1584917865442-de89df76afd3"),d:"A structured handbag in soft grained leather with a spacious, organised interior.",f:["Full-grain leather","Inner zip pocket","Detachable strap"]},
+ {id:6,n:"Aero Everyday Sneakers",c:"Footwear",p:119,r:4.5,rv:152,t:"New",e:"👟",i:U("photo-1542291026-7eec264c27ff"),d:"Cushioned, breathable sneakers that move easily from the morning commute to the weekend.",f:["Breathable mesh upper","Memory foam insole","Machine washable"]},
+ {id:7,n:"Lumen Film Camera",c:"Tech",p:249,r:4.7,rv:41,e:"📷",i:U("photo-1526170375885-4d8ecf77b99f"),d:"A compact camera for slow, beautiful moments with a crisp lens and simple controls.",f:["35mm film compatible","Built-in flash","Leather-look body"]},
+ {id:8,n:"Terra Canvas Backpack",c:"Bags",p:89,r:4.6,rv:88,e:"🎒",i:U("photo-1553062407-98eeb64c6a62"),d:"A clean, minimal backpack with a padded laptop sleeve and water-resistant canvas.",f:["Fits 15-inch laptop","Water-resistant canvas","Hidden back pocket"]}
+];
+const cats=["All",...new Set(P.map(x=>x.c))];
+let cat="All",sort="feat",q="",cart={},fav=new Set(),onlyFav=false;
+
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+function cats_(){$("#cats").innerHTML=cats.map(c=>`<button class="cat ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("")}
+function grid(){
+  let l=P.filter(x=>(cat==="All"||x.c===cat)&&(!q||(x.n+x.c).toLowerCase().includes(q))&&(!onlyFav||fav.has(x.id)));
+  if(sort==="low")l.sort((a,b)=>a.p-b.p);if(sort==="high")l.sort((a,b)=>b.p-a.p);if(sort==="rate")l.sort((a,b)=>b.r-a.r);
+  favUI();
+  $("#grid").innerHTML=l.length?l.map(x=>`
+   <article class="p"><div class="img">
+     ${x.i?`<img src="${x.i}" alt="${x.n}" loading="lazy" onerror="this.outerHTML='${x.e}'">`:x.e}
+     ${x.t?`<span class="tag">${x.t}</span>`:""}
+     <button class="heart ${fav.has(x.id)?'on':''}" data-f="${x.id}" aria-label="Add ${x.n} to wishlist">${fav.has(x.id)?"♥":"♡"}</button>
+     <button class="quick" data-v="${x.id}">Quick view</button></div>
+    <div class="info"><small>${x.c}</small><h3>${x.n}</h3>
+     <div class="stars">${stars(x.r)}<i>(${x.rv})</i></div>
+     <div class="price"><span><b>${money(x.p)}</b>${x.o?`<s>${money(x.o)}</s>`:""}</span><button class="add" data-a="${x.id}">Add</button></div></div>
+   </article>`).join(""):`<p class="empty">${onlyFav?"Your wishlist is empty. Tap the heart on any product to save it here.":"No products match your search."}</p>`;
+}
+function favUI(){const b=$("#favBtn");b.setAttribute("aria-pressed",onlyFav);b.style.borderColor=onlyFav?"var(--gold)":"";b.style.background=onlyFav?"var(--soft)":"#fff"}
+function counts(){
+  $("#cartN").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+  $("#favN").textContent=fav.size;
+}
+function drawer(){
+  const ids=Object.keys(cart);let sub=0;
+  $("#dl").innerHTML=ids.length?ids.map(id=>{const x=P.find(p=>p.id==id);sub+=x.p*cart[id];
+   return`<div class="ci">${x.i?`<img src="${x.i}" alt="" onerror="this.outerHTML='<div class=th>${x.e}</div>'">`:`<div class="th">${x.e}</div>`}
+   <div><b>${x.n}</b><br>${money(x.p)}<div class="q"><button data-m="${id}" aria-label="Remove one">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="Add one">+</button></div></div></div>`}).join(""):`<p class="empty" style="padding:40px 0">Your bag is empty.</p>`;
+  $("#sub").textContent=money(sub);counts();
+}
+function add(id){cart[id]=(cart[id]||0)+1;drawer();open_("drawer")}
+function open_(w){$("#ov").classList.add("on");$("#"+w).classList.add("on")}
+function close_(){["ov","modal","drawer"].forEach(i=>$("#"+i).classList.remove("on"))}
+function view(id){
+  const x=P.find(p=>p.id===id);
+  $("#modal").innerHTML=`<button class="x" data-close aria-label="Close">×</button>
+   <div class="img">${x.i?`<img src="${x.i}" alt="${x.n}" onerror="this.outerHTML='${x.e}'">`:x.e}</div>
+   <div class="mb"><small style="letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">${x.c}</small><h2>${x.n}</h2>
+   <div class="stars">${stars(x.r)}<i>${x.r} (${x.rv} reviews)</i></div>
+   <p style="font-size:1.6rem;color:var(--ink)">${money(x.p)}${x.o?` <s style="font-size:1rem;color:var(--muted)">${money(x.o)}</s>`:""}</p>
+   <p>${x.d}</p><ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul>
+   <button class="btn" data-a="${x.id}" style="margin-top:10px">Add to bag</button></div>`;
+  $("#ov").classList.add("on");$("#modal").classList.add("on");
+}
+document.addEventListener("click",e=>{
+  const t=e.target,g=a=>t.closest(`[${a}]`)?.getAttribute(a);
+  if(g("data-c")){cat=g("data-c");onlyFav=false;cats_();grid()}
+  else if(g("data-a")){close_();add(+g("data-a"))}
+  else if(g("data-v"))view(+g("data-v"));
+  else if(g("data-f")){const id=+g("data-f");fav.has(id)?fav.delete(id):fav.add(id);grid();counts()}
+  else if(g("data-p")!==null&&t.dataset.p){cart[t.dataset.p]++;drawer()}
+  else if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];drawer()}
+  else if(t.id==="ov"||t.id==="closeD"||t.hasAttribute("data-close"))close_();
+});
+$("#cartBtn").onclick=()=>{drawer();open_("drawer")};
+$("#favBtn").onclick=()=>{onlyFav=!onlyFav;if(onlyFav){cat="All";q="";$("#q").value="";cats_()}grid();document.getElementById("shop").scrollIntoView()};
+$("#q").oninput=e=>{q=e.target.value.toLowerCase();onlyFav=false;grid()};
+$("#sort").onchange=e=>{sort=e.target.value;grid()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
+$("#co").onclick=()=>{$("#com").textContent=Object.keys(cart).length?"Thank you! This is a demo, so no payment is taken.":"Add something to your bag first."};
+$("#nf").onsubmit=e=>{e.preventDefault();const m=$("#nm");m.textContent=/^\S+@\S+\.\S+$/.test($("#ne").value)?"Welcome to the circle. Check your inbox soon.":"Please enter a valid email address.";if(/^\S+@\S+\.\S+$/.test($("#ne").value))e.target.reset()};
+cats_();grid();drawer();
+</script>
+<a id="backPortfolio" href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#1E2750;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; Back to portfolio</a>
+<script>if(window.self!==window.top)document.getElementById("backPortfolio").remove()</script>
+</body>
+</html>

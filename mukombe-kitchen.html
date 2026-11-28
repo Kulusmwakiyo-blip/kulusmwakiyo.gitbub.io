@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mukombe Kitchen | Restaurant Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#123A2F;--gold:#F4B63F;--chalk:#F2F6F3;--ink:#14201C;--mist:#DCE7E1;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--chalk);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--forest);color:#fff}
+nav .logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--gold)}
+.hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:60px 5%;color:#fff;background:var(--forest) url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,30,24,.92),rgba(10,30,24,.15))}
+.hero div{position:relative;max-width:640px}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:800;margin-bottom:16px}
+.hero p{font-size:1.15rem;margin-bottom:26px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;padding:13px 26px;border-radius:6px;font:700 1rem 'DM Sans';cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+section{padding:70px 5%;max-width:1150px;margin:0 auto}
+section h2{font-size:2.3rem;margin-bottom:8px}
+.sub{margin-bottom:28px;color:#4a5b54}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{padding:8px 18px;border-radius:999px;border:2px solid var(--forest);background:transparent;font:500 .95rem 'DM Sans';cursor:pointer}
+.filters button.on{background:var(--forest);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.dish{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--mist)}
+.dish .pic{height:170px;background:var(--mist);display:grid;place-items:center;font-size:3rem}
+.dish img{width:100%;height:170px;object-fit:cover;display:block}
+.dish .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font-size:1.15rem}
+.dish p{font-size:.92rem;color:#4a5b54;flex:1}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:700;font-size:1.1rem}
+.dish .btn{padding:8px 16px;font-size:.9rem}
+.band{background:var(--forest);color:#fff;max-width:none}
+.band .in{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.band img{width:100%;border-radius:10px;height:340px;object-fit:cover}
+.cart{background:#fff;border:1px solid var(--mist);border-radius:10px;padding:22px}
+.cart li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--mist);list-style:none}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--forest);background:#fff;cursor:pointer;font-size:1rem}
+.qty span{display:inline-block;min-width:26px;text-align:center}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:16px 0}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-weight:500}
+input,select{padding:11px;border:1px solid #9bb0a6;border-radius:6px;font:inherit}
+.msg{margin-top:12px;font-weight:500}
+.err{color:#b3261e}.ok{color:#1b6b3a}
+footer{background:var(--ink);color:#cfd9d4;text-align:center;padding:30px 5%;font-size:.9rem}
+@media(max-width:760px){.band .in{grid-template-columns:1fr}nav ul{gap:12px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">Mukombe Kitchen</span>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Slow-cooked food, shared at one table.</h1>
+    <p>Wood-fired grills, fresh salads and desserts made daily. Open Tuesday to Sunday, 11am to 10pm.</p>
+    <a class="btn" href="#reserve">Book a table</a>
+  </div>
+</header>
+
+<section id="menu">
+  <h2>Our menu</h2>
+  <p class="sub">Pick a category, then add dishes to your order.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="dishes"></div>
+</section>
+
+<section class="band" id="about">
+  <div class="in">
+    <div>
+      <h2>Cooked the way we eat at home</h2>
+      <p style="margin-top:14px">Mukombe Kitchen is a fictional restaurant made for a portfolio demo. Our chefs cook over open fire, buy from local farms, and change the menu with the seasons.</p>
+      <p style="margin-top:14px">12 Samora Machel Avenue, Harare<br>Tue to Sun, 11:00 to 22:00<br>+263 77 000 0000</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80" alt="Warmly lit restaurant dining room" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<section id="order">
+  <h2>Your order</h2>
+  <p class="sub">Items you add from the menu appear here.</p>
+  <div class="cart">
+    <ul id="cartList"></ul>
+    <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="btn" id="checkout">Place order</button>
+    <p class="msg" id="orderMsg" role="status"></p>
+  </div>
+</section>
+
+<section id="reserve">
+  <h2>Reserve a table</h2>
+  <p class="sub">We will confirm your booking by phone.</p>
+  <form id="resForm" novalidate>
+    <label>Full name <input id="rName" required></label>
+    <label>Phone number <input id="rPhone" type="tel" required></label>
+    <label>Date <input id="rDate" type="date" required></label>
+    <label>Time
+      <select id="rTime"><option>12:00</option><option>13:00</option><option>14:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select>
+    </label>
+    <label>Guests <input id="rGuests" type="number" min="1" max="12" value="2"></label>
+    <button class="btn" type="submit">Reserve table</button>
+    <p class="msg" id="resMsg" role="status"></p>
+  </form>
+</section>
+
+<footer>&copy; 2026 Mukombe Kitchen. Demo project for portfolio use.</footer>
+
+<script>
+// ===== 1. MENU DATA: edit this to change dishes =====
+const menu = [
+  {id:1, name:"Charred Peri-Peri Chicken", cat:"Mains", price:14, emoji:"🍗", desc:"Half chicken, smoked chilli glaze, lemon.", img:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"},
+  {id:2, name:"Wood-Fired Pizza", cat:"Mains", price:12, emoji:"🍕", desc:"Tomato, mozzarella, basil, olive oil.", img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80"},
+  {id:3, name:"Harvest Grain Bowl", cat:"Starters", price:9, emoji:"🥗", desc:"Roasted veg, grains, tahini dressing.", img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80"},
+  {id:4, name:"Smoky Beef Plate", cat:"Mains", price:16, emoji:"🥩", desc:"Slow-cooked beef, pap, tomato relish.", img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80"},
+  {id:5, name:"Honey Glazed Donuts", cat:"Desserts", price:6, emoji:"🍩", desc:"Warm, filled with vanilla cream.", img:"https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80"},
+  {id:6, name:"Fluffy Pancake Stack", cat:"Desserts", price:7, emoji:"🥞", desc:"Berries, maple syrup, whipped butter.", img:"https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80"},
+  {id:7, name:"Fresh Lemonade", cat:"Drinks", price:3, emoji:"🍋", desc:"Squeezed to order, with mint.", img:""},
+  {id:8, name:"Masala Tea", cat:"Drinks", price:3, emoji:"🍵", desc:"Spiced tea with milk and honey.", img:""}
+];
+const cats = ["All","Starters","Mains","Desserts","Drinks"];
+let activeCat = "All";
+let cart = {}; // {id: quantity}
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toFixed(2);
+
+// ===== 2. SHOW MENU =====
+function renderFilters(){
+  $("#filters").innerHTML = cats.map(c =>
+    `<button class="${c===activeCat?'on':''}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderMenu(){
+  const list = menu.filter(d => activeCat==="All" || d.cat===activeCat);
+  $("#dishes").innerHTML = list.map(d => `
+    <article class="dish">
+      ${d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.outerHTML='<div class=pic>${d.emoji}</div>'">` : `<div class="pic">${d.emoji}</div>`}
+      <div class="body">
+        <h3>${d.name}</h3>
+        <p>${d.desc}</p>
+        <div class="row"><span class="price">${money(d.price)}</span>
+        <button class="btn" data-add="${d.id}">Add</button></div>
+      </div>
+    </article>`).join("");
+}
+$("#filters").addEventListener("click", e => {
+  if(e.target.dataset.cat){ activeCat = e.target.dataset.cat; renderFilters(); renderMenu(); }
+});
+$("#dishes").addEventListener("click", e => {
+  if(e.target.dataset.add){ changeQty(+e.target.dataset.add, 1); }
+});
+
+// ===== 3. CART =====
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+function renderCart(){
+  const ids = Object.keys(cart);
+  if(!ids.length){
+    $("#cartList").innerHTML = "<li>Your order is empty. Add a dish from the menu.</li>";
+    $("#total").textContent = money(0);
+    return;
+  }
+  let total = 0;
+  $("#cartList").innerHTML = ids.map(id => {
+    const d = menu.find(m => m.id == id);
+    total += d.price * cart[id];
+    return `<li><span>${d.name}</span>
+      <span class="qty"><button data-q="-1" data-id="${id}" aria-label="Remove one">-</button><span>${cart[id]}</span><button data-q="1" data-id="${id}" aria-label="Add one">+</button></span>
+      <strong>${money(d.price*cart[id])}</strong></li>`;
+  }).join("");
+  $("#total").textContent = money(total);
+}
+$("#cartList").addEventListener("click", e => {
+  if(e.target.dataset.q){ changeQty(+e.target.dataset.id, +e.target.dataset.q); }
+});
+$("#checkout").addEventListener("click", () => {
+  const msg = $("#orderMsg");
+  if(!Object.keys(cart).length){ msg.className="msg err"; msg.textContent="Add at least one dish before ordering."; return; }
+  msg.className="msg ok"; msg.textContent="Thank you! Your order has been placed (demo only).";
+  cart = {}; renderCart();
+});
+
+// ===== 4. RESERVATION FORM =====
+$("#rDate").min = new Date().toISOString().split("T")[0];
+$("#resForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = $("#resMsg");
+  const name = $("#rName").value.trim(), phone = $("#rPhone").value.trim(), date = $("#rDate").value;
+  if(name.length < 2){ msg.className="msg err"; msg.textContent="Please enter your full name."; return; }
+  if(phone.replace(/\D/g,"").length < 9){ msg.className="msg err"; msg.textContent="Please enter a valid phone number."; return; }
+  if(!date){ msg.className="msg err"; msg.textContent="Please choose a date."; return; }
+  msg.className="msg ok";
+  msg.textContent = `Thanks ${name}! Table for ${$("#rGuests").value} on ${date} at ${$("#rTime").value} is requested.`;
+  e.target.reset();
+});
+
+renderFilters(); renderMenu(); renderCart();
+</script>
+<a id="backPortfolio" href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#1E2750;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; Back to portfolio</a>
+<script>if(window.self!==window.top)document.getElementById("backPortfolio").remove()</script>
+</body>
+</html>

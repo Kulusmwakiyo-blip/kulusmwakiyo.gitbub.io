@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightwave | Digital Solutions for Growing Companies</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--blue:#2563EB;--teal:#14B8A6;--ice:#EEF4FB;--text:#334155;--line:#dbe5f1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;color:var(--text);line-height:1.65;background:#fff}
+h1,h2,h3{color:var(--navy);line-height:1.15;font-weight:800}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:14px 28px;font:700 .95rem 'Manrope';cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.outline{border:2px solid var(--navy);color:var(--navy);background:transparent}
+.eyebrow{color:var(--teal);font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+/* nav */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px}
+.logo b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--teal));display:inline-block}
+nav{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--blue)}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--ice),#fff);padding:80px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.7rem);margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.1rem;max-width:480px;margin-bottom:30px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.pic{position:relative}
+.pic img{width:100%;height:440px;object-fit:cover;border-radius:22px;box-shadow:0 24px 50px rgba(11,31,58,.2);background:linear-gradient(135deg,var(--blue),var(--teal))}
+.float{position:absolute;left:-24px;bottom:30px;background:#fff;border-radius:14px;padding:14px 20px;box-shadow:0 14px 34px rgba(11,31,58,.18);font-weight:700;color:var(--navy)}
+.float small{display:block;color:var(--teal);font-weight:800;font-size:1.5rem}
+/* stats */
+.stats{background:var(--navy);color:#fff;padding:36px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font-size:2.1rem;color:#5eead4}
+.stats span{font-size:.9rem;color:#c7d6ea}
+/* sections */
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:46px}
+.head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(11,31,58,.1)}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--ice);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+.svc h3{font-size:1.2rem;margin-bottom:8px}
+.alt{background:var(--ice)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover;border-radius:22px;background:linear-gradient(135deg,var(--teal),var(--blue))}
+.about h2{font-size:2.3rem;margin-bottom:16px}
+.checks{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+.checks li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.75rem;margin-right:10px}
+.step{position:relative}
+.step .n{font-size:2.6rem;font-weight:800;color:var(--line);line-height:1}
+.step h3{margin:8px 0 6px;font-size:1.15rem}
+.t{background:#fff;border-radius:18px;padding:30px;border:1px solid var(--line)}
+.t p{margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--teal)}
+.who b{display:block;color:var(--navy)}.who span{font-size:.85rem}
+.cta{background:linear-gradient(120deg,var(--navy),#16407a);color:#fff;border-radius:26px;padding:60px 40px;text-align:center}
+.cta h2{color:#fff;font-size:2.2rem;margin-bottom:12px}
+.cta p{color:#c7d6ea;margin-bottom:26px}
+.cta .btn{background:var(--teal);color:var(--navy)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:700;font-size:.9rem;color:var(--navy)}
+input,textarea{padding:13px;border:1px solid #b8c7da;border-radius:10px;font:inherit;font-weight:400}
+textarea{min-height:110px;resize:vertical}
+.msg{font-weight:700}.err{color:#c62828}.ok{color:#0f766e}
+footer{background:var(--navy);color:#9fb3cf;text-align:center;padding:28px 20px;font-size:.9rem}
+@media(max-width:860px){
+ nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 22px;gap:16px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}.menu-btn{display:block}.header-cta{display:none}
+ .hero .wrap,.about .wrap,.contact .wrap,.grid3{grid-template-columns:1fr}
+ .stats .wrap{grid-template-columns:1fr 1fr}.float{left:10px}.pic img{height:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="#" class="logo"><b></b>Brightwave</a>
+  <nav id="nav"><a href="#services">Services</a><a href="#about">About</a><a href="#process">Process</a><a href="#reviews">Clients</a><a href="#contact">Contact</a></nav>
+  <a href="#contact" class="btn primary header-cta">Get a free quote</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Digital solutions for growing companies</p>
+    <h1>We help your business <span>grow online</span></h1>
+    <p>Websites, apps and marketing built by a friendly team that cares about results. From first idea to launch day and beyond.</p>
+    <div class="acts"><a href="#contact" class="btn primary">Start your project</a><a href="#services" class="btn outline">Our services</a></div>
+  </div>
+  <div class="pic">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80" alt="Team collaborating around laptops" onerror="this.removeAttribute('src')">
+    <div class="float"><small>98%</small>client satisfaction</div>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap">
+  <div><b>250+</b><span>Projects delivered</span></div>
+  <div><b>12</b><span>Years of experience</span></div>
+  <div><b>40+</b><span>Team members</span></div>
+  <div><b>18</b><span>Countries served</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><p class="eyebrow">What we do</p><h2>Everything your company needs to stand out</h2><p>One team for design, development and growth, so you never juggle five different suppliers.</p></div>
+  <div class="grid3">
+    <div class="svc"><div class="ico">💻</div><h3>Website Design</h3><p>Fast, modern websites that look great on every phone and turn visitors into customers.</p></div>
+    <div class="svc"><div class="ico">📱</div><h3>Mobile Apps</h3><p>Android and iPhone apps that are simple to use and built to scale with your business.</p></div>
+    <div class="svc"><div class="ico">📈</div><h3>Digital Marketing</h3><p>Search, social and email campaigns that bring in the right audience and measure every dollar.</p></div>
+    <div class="svc"><div class="ico">🎨</div><h3>Branding</h3><p>Logos, colors and guidelines that make your company memorable and trustworthy.</p></div>
+    <div class="svc"><div class="ico">🛒</div><h3>Online Shops</h3><p>Secure stores with easy payments, stock tracking and a smooth checkout.</p></div>
+    <div class="svc"><div class="ico">🛟</div><h3>Support & Care</h3><p>Hosting, updates and quick help whenever something needs fixing or improving.</p></div>
+  </div>
+</div></section>
+
+<section class="alt about" id="about"><div class="wrap">
+  <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000&q=80" alt="Bright modern office" loading="lazy" onerror="this.removeAttribute('src')">
+  <div>
+    <p class="eyebrow">About us</p>
+    <h2>A small team with big-company standards</h2>
+    <p>Brightwave is a fictional company created for this portfolio demo. We mix clear communication, honest pricing and careful craft so every project is delivered on time.</p>
+    <ul class="checks"><li>Fixed prices, no surprise bills</li><li>Weekly progress updates</li><li>Free support for 30 days after launch</li></ul>
+    <a href="#contact" class="btn primary">Talk to our team</a>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head"><p class="eyebrow">How it works</p><h2>Four simple steps from idea to launch</h2></div>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="step"><div class="n">01</div><h3>Discover</h3><p>We listen to your goals, customers and budget.</p></div>
+    <div class="step"><div class="n">02</div><h3>Design</h3><p>You see clear designs and approve them before we build.</p></div>
+    <div class="step"><div class="n">03</div><h3>Build</h3><p>We develop, test and polish on every device.</p></div>
+    <div class="step"><div class="n">04</div><h3>Launch</h3><p>We go live together and keep improving afterwards.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="reviews"><div class="wrap">
+  <div class="head"><p class="eyebrow">Client stories</p><h2>Trusted by companies like yours</h2></div>
+  <div class="grid3">
+    <div class="t"><p>“Our new website doubled online enquiries in two months. The team was fast and easy to work with.”</p><div class="who"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&q=80" alt="" onerror="this.removeAttribute('src')"><div><b>Sarah Moyo</b><span>Operations Director</span></div></div></div>
+    <div class="t"><p>“Clear pricing, regular updates and a beautiful result. I would hire them again without thinking.”</p><div class="who"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80" alt="" onerror="this.removeAttribute('src')"><div><b>Daniel Ncube</b><span>Founder, RetailHub</span></div></div></div>
+    <div class="t"><p>“They took our messy idea and turned it into an app our customers love using every day.”</p><div class="who"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&q=80" alt="" onerror="this.removeAttribute('src')"><div><b>Tendai Chikafu</b><span>CEO, FreshRoute</span></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <h2>Ready to grow your business?</h2><p>Tell us about your project and get a free quote within 24 hours.</p>
+  <a href="#contact" class="btn">Get started today</a>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <p class="eyebrow">Contact</p><h2 style="font-size:2.3rem;margin-bottom:14px">Let's talk about your project</h2>
+    <p>Fill in the form and a member of our team will reply within one working day.</p>
+    <p style="margin-top:22px"><b>📍</b> 12 Samora Machel Avenue, Harare<br><b>📞</b> +263 77 000 0000<br><b>✉️</b> hello@brightwave.demo</p>
+  </div>
+  <form id="form" novalidate>
+    <label>Your name<input id="n"></label>
+    <label>Email<input id="e" type="email"></label>
+    <label>How can we help?<textarea id="m"></textarea></label>
+    <button class="btn primary" type="submit">Send message</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer>&copy; 2026 Brightwave. Fictional company for a portfolio demo.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$("#menuBtn").onclick=()=>$("#nav").classList.toggle("open");
+$("#nav").onclick=e=>{if(e.target.tagName==="A")$("#nav").classList.remove("open")};
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=$("#msg"),bad=t=>{m.className="msg err";m.textContent=t};
+  const name=$("#n").value.trim();
+  if(name.length<2)return bad("Please enter your name.");
+  if(!/^\S+@\S+\.\S+$/.test($("#e").value))return bad("Please enter a valid email address.");
+  if($("#m").value.trim().length<10)return bad("Please tell us a little more (at least 10 characters).");
+  m.className="msg ok";m.textContent=`Thank you ${name}! We will reply within one working day.`;
+  e.target.reset();
+});
+</script>
+<a id="backPortfolio" href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#1E2750;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; Back to portfolio</a>
+<script>if(window.self!==window.top)document.getElementById("backPortfolio").remove()</script>
+</body>
+</html>

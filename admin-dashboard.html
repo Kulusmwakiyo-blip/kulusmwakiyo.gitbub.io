@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3FA;--card:#fff;--ink:#0B1F3A;--muted:#64748b;--line:#dde6f2;--side:#0B1F3A;--blue:#2563EB;--teal:#14B8A6;--amber:#F59E0B;--rose:#E11D48}
+[data-theme=dark]{--bg:#0A1424;--card:#111f36;--ink:#e6eefb;--muted:#92a4c0;--line:#223552;--side:#07101f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+aside{width:230px;background:var(--side);color:#c7d6ea;padding:24px 16px;display:flex;flex-direction:column;gap:6px;flex-shrink:0;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:1.4rem;color:#fff;margin:0 10px 22px;display:flex;gap:8px;align-items:center}
+.logo b{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--teal))}
+.nav{background:none;border:0;text-align:left;padding:11px 14px;border-radius:10px;cursor:pointer;color:inherit;font-weight:500}
+.nav:hover{background:rgba(255,255,255,.07)}
+.nav.on{background:var(--blue);color:#fff}
+main{flex:1;padding:26px 30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.top h1{font-size:1.7rem;font-weight:800}
+.tools{display:flex;gap:12px;align-items:center}
+.search,select,.field{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.icon{background:var(--card);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;cursor:pointer}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.kpi small{color:var(--muted);font-weight:500}
+.kpi b{display:block;font-size:1.9rem;font-weight:800;margin:4px 0}
+.up{color:var(--teal);font-weight:700;font-size:.85rem}.down{color:var(--rose);font-weight:700;font-size:.85rem}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.card h2{font-size:1.1rem;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+.legend{display:grid;gap:8px;margin-top:14px;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:700;cursor:pointer;user-select:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+th:hover{color:var(--blue)}
+.st{border:0;border-radius:999px;padding:5px 10px;font-weight:700;font-size:.8rem;cursor:pointer}
+.st.Completed{background:#d1fae5;color:#065f46}.st.Pending{background:#fef3c7;color:#92400e}.st.Cancelled{background:#ffe4e6;color:#9f1239}
+.del{background:none;border:0;cursor:pointer;font-size:1.05rem}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted);font-size:.9rem}
+.pager div{display:flex;gap:8px}
+.add{display:none;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
+.add.on{display:grid}
+.msg{color:var(--rose);font-weight:700;font-size:.9rem;margin-bottom:10px}
+@media(max-width:900px){body{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px}.logo{margin:0 10px 0 0}.kpis{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.add{grid-template-columns:1fr 1fr}main{padding:18px}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><b></b>Pulse</div>
+  <button class="nav on" data-view="overview">📊 Overview</button>
+  <button class="nav" data-view="orders">🧾 Orders</button>
+</aside>
+
+<main>
+  <div class="top">
+    <h1 id="title">Overview</h1>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search orders..." aria-label="Search orders">
+      <button class="icon" id="theme" aria-label="Toggle dark mode">🌙</button>
+      <div class="av">AM</div>
+    </div>
+  </div>
+
+  <section class="view on" id="overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="row2">
+      <div class="card"><h2>Revenue (last 12 months)</h2><div id="line"></div></div>
+      <div class="card"><h2>Orders by status</h2><div id="donut"></div><div class="legend" id="legend"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="orders">
+    <div class="card">
+      <div class="bar">
+        <select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option>Completed</option><option>Pending</option><option>Cancelled</option></select>
+        <button class="btn" id="toggleAdd">+ New order</button>
+        <button class="btn sec" id="csv">⬇ Export CSV</button>
+      </div>
+      <form class="add" id="addForm" novalidate>
+        <input class="field" id="aName" placeholder="Customer name">
+        <input class="field" id="aAmt" type="number" min="1" placeholder="Amount ($)">
+        <select id="aSt"><option>Pending</option><option>Completed</option><option>Cancelled</option></select>
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th data-k="id">ID ↕</th><th data-k="name">Customer ↕</th><th data-k="product">Product ↕</th><th data-k="date">Date ↕</th><th data-k="amount">Amount ↕</th><th>Status</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <div class="pager"><span id="info"></span><div><button class="btn sec" id="prev">Previous</button><button class="btn sec" id="next">Next</button></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+n.toLocaleString("en-US",{maximumFractionDigits:0});
+
+// ===== SAMPLE DATA (replace with real API data later) =====
+const names=["Tariro Moyo","Daniel Ncube","Sarah Dube","Blessing Zhou","Chipo Sibanda","Kudzai Banda","Nomsa Khumalo","Tendai Chikafu","Farai Mutasa","Rudo Ncube","Tapiwa Moyo","Lerato Ndlovu"];
+const products=["Starter Plan","Pro Plan","Website Package","Mobile App","SEO Boost","Brand Kit"];
+const prices=[49,129,899,2400,299,450];
+const sts=["Completed","Completed","Pending","Completed","Cancelled","Pending"];
+let orders=Array.from({length:26},(_,i)=>{
+  const p=(i*5+2)%6;
+  return{id:1001+i,name:names[(i*7)%12],product:products[p],date:`2026-${String(11-Math.floor(i/5)).padStart(2,"0")}-${String(26-(i*3)%25).padStart(2,"0")}`,amount:prices[p]+(i%4)*20,status:sts[(i*5)%6]};
+});
+const monthly=[18,22,19,27,31,29,36,34,41,39,47,52].map(v=>v*1000);
+const months=["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+let st={q:"",f:"",k:"id",dir:-1,page:0},per=8;
+
+// ===== KPIs =====
+function kpis(){
+  const done=orders.filter(o=>o.status==="Completed");
+  const rev=done.reduce((s,o)=>s+o.amount,0);
+  const items=[["Revenue",money(rev),"+12.4%",1],["Orders",orders.length,"+8.1%",1],["Pending",orders.filter(o=>o.status==="Pending").length,"-3.2%",0],["Customers",new Set(orders.map(o=>o.name)).size,"+5.6%",1]];
+  $("#kpis").innerHTML=items.map(x=>`<div class="card kpi"><small>${x[0]}</small><b>${x[1]}</b><span class="${x[3]?'up':'down'}">${x[2]} this month</span></div>`).join("");
+}
+// ===== Line chart (pure SVG) =====
+function line(){
+  const W=640,H=260,p=34,max=60000;
+  const pts=monthly.map((v,i)=>[p+i*(W-2*p)/11,H-p-(v/max)*(H-2*p)]);
+  const d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const grid=[0,20,40,60].map(v=>{const y=H-p-(v*1000/max)*(H-2*p);return`<line x1="${p}" x2="${W-p}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="4" y="${y+4}" font-size="11" fill="var(--muted)">${v}k</text>`}).join("");
+  $("#line").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue line chart">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".3"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${d} L${pts[11][0]} ${H-p} L${pts[0][0]} ${H-p}Z" fill="url(#g)"/>
+    <path d="${d}" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>
+    ${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#14B8A6"><title>${months[i]}: ${money(monthly[i])}</title></circle><text x="${q[0]}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--muted)">${months[i]}</text>`).join("")}</svg>`;
+}
+// ===== Donut chart (updates live when statuses change) =====
+function donut(){
+  const cols={Completed:"#14B8A6",Pending:"#F59E0B",Cancelled:"#E11D48"},R=60,C=2*Math.PI*R;
+  let off=0;const tot=orders.length||1;
+  const segs=Object.keys(cols).map(k=>{const n=orders.filter(o=>o.status===k).length,len=n/tot*C;const s=`<circle r="${R}" cx="90" cy="90" fill="none" stroke="${cols[k]}" stroke-width="26" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`;off+=len;return s}).join("");
+  $("#donut").innerHTML=`<svg viewBox="0 0 180 180" style="max-width:190px;margin:auto" role="img" aria-label="Orders by status">${segs}<text x="90" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${orders.length}</text></svg>`;
+  $("#legend").innerHTML=Object.keys(cols).map(k=>`<span style="--c:${cols[k]}">${k}: <b>${orders.filter(o=>o.status===k).length}</b></span>`).join("");
+}
+// ===== Orders table: search, filter, sort, paginate =====
+function list(){
+  let r=orders.filter(o=>(!st.f||o.status===st.f)&&(!st.q||(o.name+o.product+o.id).toLowerCase().includes(st.q)));
+  r.sort((a,b)=>(a[st.k]>b[st.k]?1:-1)*st.dir);
+  return r;
+}
+function table(){
+  const r=list(),pages=Math.max(1,Math.ceil(r.length/per));
+  if(st.page>=pages)st.page=pages-1;
+  const s=r.slice(st.page*per,st.page*per+per);
+  $("#rows").innerHTML=s.length?s.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.name)}</td><td>${esc(o.product)}</td><td>${o.date}</td><td>${money(o.amount)}</td>
+    <td><select class="st ${o.status}" data-id="${o.id}" aria-label="Status for order ${o.id}">${["Completed","Pending","Cancelled"].map(x=>`<option ${x===o.status?"selected":""}>${x}</option>`).join("")}</select></td>
+    <td><button class="del" data-del="${o.id}" aria-label="Delete order ${o.id}">🗑️</button></td></tr>`).join(""):`<tr><td colspan="7" style="text-align:center;color:var(--muted)">No orders found.</td></tr>`;
+  $("#info").textContent=`Showing ${s.length} of ${r.length} orders (page ${st.page+1} of ${pages})`;
+  $("#prev").disabled=st.page===0;$("#next").disabled=st.page>=pages-1;
+}
+function refresh(){kpis();donut();table()}
+
+// ===== Events =====
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===b.dataset.view));
+  $("#title").textContent=b.textContent.slice(2).trim();
+});
+$("#q").oninput=e=>{st.q=e.target.value.toLowerCase();st.page=0;
+  if(st.q)document.querySelector('[data-view=orders]').click();table()};
+$("#filter").onchange=e=>{st.f=e.target.value;st.page=0;table()};
+document.querySelector("thead").onclick=e=>{const k=e.target.dataset.k;if(!k)return;st.dir=st.k===k?-st.dir:1;st.k=k;table()};
+$("#rows").onchange=e=>{const id=+e.target.dataset.id;if(id){orders.find(o=>o.id===id).status=e.target.value;refresh()}};
+$("#rows").onclick=e=>{const id=+e.target.dataset.del;if(id&&confirm("Delete order #"+id+"?")){orders=orders.filter(o=>o.id!==id);refresh()}};
+$("#prev").onclick=()=>{st.page--;table()};$("#next").onclick=()=>{st.page++;table()};
+$("#toggleAdd").onclick=()=>$("#addForm").classList.toggle("on");
+$("#addForm").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("#aName").value.trim(),a=+$("#aAmt").value,m=$("#msg");
+  if(n.length<2){m.textContent="Please enter a customer name.";return}
+  if(!(a>0)){m.textContent="Please enter an amount above 0.";return}
+  m.textContent="";
+  orders.push({id:Math.max(...orders.map(o=>o.id),1000)+1,name:n,product:"Custom order",date:new Date().toISOString().slice(0,10),amount:a,status:$("#aSt").value});
+  e.target.reset();st.k="id";st.dir=-1;st.page=0;refresh();
+};
+$("#csv").onclick=()=>{
+  const rows=[["ID","Customer","Product","Date","Amount","Status"],...list().map(o=>[o.id,o.name,o.product,o.date,o.amount,o.status])];
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="orders.csv";a.click();
+};
+$("#theme").onclick=()=>{const d=document.documentElement;const dark=d.dataset.theme==="dark";d.dataset.theme=dark?"":"dark";$("#theme").textContent=dark?"🌙":"☀️"};
+
+line();refresh();
+</script>
+<a id="backPortfolio" href="index.html" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#1E2750;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)">&larr; Back to portfolio</a>
+<script>if(window.self!==window.top)document.getElementById("backPortfolio").remove()</script>
+</body>
+</html>
