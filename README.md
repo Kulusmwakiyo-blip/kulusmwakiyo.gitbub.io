@@ -2,7 +2,7 @@
 
 Portfolio of Kulus Mwakiyo, a web developer based in Zimbabwe, working with clients worldwide. I build clean, mobile-friendly websites and web apps for small businesses.
 
-**Live site:** https://kulusmwakiyo.github.io
+**Live site:** https://kulusmwakiyo-blip.github.io/kulusmwakiyo.gitbub.io/
 
 ## Projects
 
